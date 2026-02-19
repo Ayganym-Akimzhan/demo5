@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        background-color: rgb(243, 243, 112);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: sans-serif;
+        min-height: 100vh;
+      }
+      .container {
+        background-color: white;
+        width: 800px;
+        height: auto;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        padding: 50px;
+        flex-direction: column;
+      }
+      .search {
+        display: flex;
+      }
+      .button {
+        background-color: rgb(247, 247, 102);
+        width: 150px;
+        height: 50px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+      }
+      .button:hover {
+        background-color: rgb(242, 213, 26);
+      }
+      .view {
+        background-color: rgb(243, 243, 112);
+        width: 130px;
+        height: 50px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        margin-left: 600px;
+      }
+      input {
+        border: none;
+        border-bottom: 2px solid black;
+        width: 600px;
+        font-size: 25px;
+      }
+      .text {
+        background-color: orange;
+        text-align: center;
+        padding: 10px;
+        padding-left: 200px;
+        padding-right: 200px;
+      }
+      .features {
+        display: flex;
+        gap: 200px;
+        margin-top: 50px;
+      }
+
+      .product {
+        font-size: 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .f1 {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .f2 {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .appear {
+        background-color: white;
+        width: 800px;
+        margin-top: 50px;
+        height: auto;
+        border-radius: 10px;
+      }
+      .back {
+        width: 80px;
+        height: 50px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        background-color: rgb(243, 243, 112);
+      }
+      img {
+        width: 400px;
+        height: 350px;
+        margin-top: 30px;
+      }
+      img:hover {
+        transform: scale(1.03);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="seacrh">
+        <input type="text" placeholder="type your product.." />
+        <button class="button">Search</button>
+      </div>
+    </div>
+    <script>
+      const container = document.querySelector(".container");
+      const button = document.querySelector("button");
+      const input = document.querySelector("input");
+
+      button.addEventListener("click", async function () {
+        const searchValue = input.value.trim();
+        const URL = `https://www.themealdb.com/api/json/v1/1/search.php?s=${searchValue}`;
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        console.log(data);
+
+        for (let i = 0; i < 25; i++) {
+          const product = document.createElement("div");
+          product.innerHTML = `
+                         <div class="product">
+                         <img src="${data.meals[i].strMealThumb}" />
+                         <div class="text">
+                           <h1 class="name">${data.meals[i].strMeal}</h1>
+                           <p>${data.meals[i].strArea}</p>
+                         </div>
+
+                         <div class="features">
+                           <div class="f1">
+                             <li>
+                                   <span>${data.meals[i].strMeasure1}</span>
+                                ${data.meals[i].strIngredient1}
+                                </li>
+                              <li>
+                                   <span>${data.meals[i].strMeasure2}</span>
+                                ${data.meals[i].strIngredient2}
+                                </li><li>
+                                   <span>${data.meals[i].strMeasure3}</span>
+                                ${data.meals[i].strIngredient3}
+                                </li>
+                    <li>
+                                   <span>${data.meals[i].strMeasure4}</span>
+                                ${data.meals[i].strIngredient4}
+                                </li><li>
+                                   <span>${data.meals[i].strMeasure5}</span>
+                                ${data.meals[i].strIngredient5}
+                                </li><li>
+                                   <span>${data.meals[i].strMeasure6}</span>
+                                ${data.meals[i].strIngredient6}
+                                </li>
+                           </div>
+
+                           <div class="f2">
+                            <li>
+                                   <span>${data.meals[i].strMeasure3}</span>
+                                ${data.meals[i].strIngredient3}
+                                </li><li>
+                                   <span>${data.meals[i].strMeasure4}</span>
+                                ${data.meals[i].strIngredient4}
+                                </li><li>
+                                   <span>${data.meals[i].strMeasure5}</span>
+                                ${data.meals[i].strIngredient5}
+                                </li><li>
+                                   <span>${data.meals[i].strMeasure6}</span>
+                                ${data.meals[i].strIngredient6}
+                                </li><li>
+                                   <span>${data.meals[i].strMeasure7}</span>
+                                ${data.meals[i].strIngredient7}
+                                </li>
+
+                             </div>
+                           </div>
+                     <button class="view">View Recipe</button>
+
+                       </div>`;
+          console.log(data.meals[i]);
+          container.appendChild(product);
+
+          const view = product.querySelector(".view");
+          const appear = document.createElement("div");
+          appear.innerHTML = ` <div class="appear">
+                             <a href="">
+                   <button class="back">back</button>
+                   </a>
+                   <h2>Product Category : ${data.meals[0].strCategory}</h2>
+
+
+                       <p>${data.meals[0].strInstructions}</p>
+
+                   </div>`;
+          const back = appear.querySelector(".back");
+          view.addEventListener("click", function () {
+            container.removeChild(product);
+            container.appendChild(appear);
+            seacrh.style.display = "none";
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
